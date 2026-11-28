@@ -12,24 +12,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Create project
-        run: |
-          mkdir -p www
-          echo '<!doctype html><meta 
-charset="utf-8"><meta http-equiv="refresh" content="0;url=https://jahedf115-lab.github.io/Ems-edu/index.html"><p>MANA</p>' > www/index.html
-          cat > capacitor.config.json <<'JSON'
-          {
-            "appId": "com.mana.gate",
-            "appName": "MANA",
-            "webDir": "www",
-            "server": {
-              "url": "https://jahedf115-lab.github.io/Ems-edu/index.html",
-              "androidScheme": "https"
-            }
-          }
-          JSON
-          npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+      - run: mkdir www
+      - run: echo MANA > www/index.html
+      - run: npm init -y
+      - run: npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
