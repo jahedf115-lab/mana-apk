@@ -1,0 +1,9 @@
+{
+  "appId": "com.mana.gate",
+  "appName": "MANA",
+  "webDir": "www",
+  "server": {
+    "url": "https://jahedf115-lab.github.io/Ems-edu/index.html",
+    "androidScheme": "https"
+  }
+}
